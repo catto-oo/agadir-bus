@@ -1,11 +1,11 @@
 * {
     box-sizing: border-box;
-    font-size: 16px;
-    line-height: 1.5;
 }
 
 body {
-  margin: 0;
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.5;
 }
 
 main {
@@ -17,7 +17,8 @@ main {
     border: 2px solid black;
     border-radius: 10px;
     padding: 10px 20px 20px;
-    margin: 10px;
+    margin: 40px 10px 40px;
+    line-height: 0.7;
 }
 
 #line-link {
