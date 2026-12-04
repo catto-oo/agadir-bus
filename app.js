@@ -12,7 +12,7 @@ async function loadLines() {
     }
 }
 
-function fillCards(lines) {
+function homePageFillCards(lines) {
     const container = document.getElementById("cards");
 
     lines.forEach(line => {
@@ -45,13 +45,40 @@ function fillCards(lines) {
     });
 }
 
+function linePageFillDetails(lines) {
+    const lineContainer = document.getElementById("line-container");
+    const parameters = new URLSearchParams(window.location.search);
+    const lineId = parameters.get("line");
+    const currentLine = lines.find(line => line.id === lineId);
+    console.log(currentLine);
+    if (!currentLine) {
+        lineContainer.textContent = `Line Id "${lineId}" not found! `;
+        const backButton = document.createElement("a");
+        backButton.id = "back-button-if-fail";
+        backButton.href = "index.html";
+        backButton.textContent = "Back to Home Page.";
+        lineContainer.append(backButton);
+    } else {
+        lineContainer.textContent = `This is the information for Line ${currentLine.number}.`;
+    }
+}
+
+
 async function start() {
     try {
         const lines = await loadLines();
         if (!lines) throw new Error("Unable to load lines. Please try again later.");
-        fillCards(lines);
+
+        const homeContainer = document.getElementById("cards");
+        const lineContainer = document.getElementById("line-container");
+        if (homeContainer) { homePageFillCards(lines); }
+        else if (lineContainer) { linePageFillDetails(lines); }
+        
     } catch (e) {
-        const container = document.getElementById("cards");
+        const homeContainer = document.getElementById("cards");
+        const lineContainer = document.getElementById("line-container");
+        if (homeContainer) { container = homeContainer; }
+        else if (lineContainer) { container = lineContainer; }
         container.textContent = e.message;
     }
 }
