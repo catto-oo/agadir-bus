@@ -1,0 +1,124 @@
+{
+    "lines" : [
+        {
+            "id": "L6",
+            "number": "6",
+            "operator": "Alsa",
+            "name": { "en": null, "fr": null, "ar": null },
+            "directions": [
+                {
+                    "id": "L6-a",
+                    "from": "Inezgane Provincial Hospital",
+                    "to": "Mohammed VI University Hospital Center - Agadir",
+                    "geometry": "routes/L6-a.geojson",
+                    "stops": []
+                },
+                {
+                    "id": "L6-b",
+                    "from": "Mohammed VI University Hospital Center - Agadir",
+                    "to": "Inezgane Provincial Hospital",
+                    "geometry": "routes/L6-b.geojson",
+                    "stops": []
+                }
+            ],
+            "fares": {
+                "currency": "MAD",
+                "standard": 4,
+                "ikhlas": null,
+                "student": { "free": true, "conditions": null },
+                "source": null,
+                "verified": null
+            },
+            "service": {
+                "first_bus": null,
+                "last_bus": null,
+                "frequency_min": { "min": null, "max": null },
+                "frequency_by_period": null,
+                "source": null,
+                "verified": null
+            },
+            "status": "unverified",
+            "notes": null
+        },
+        {
+            "id": "L11",
+            "number": "11",
+            "operator": "Alsa",
+            "name": { "en": null, "fr": null, "ar": null },
+            "directions": [
+                {
+                    "id": "L11-a",
+                    "from": null,
+                    "to": null,
+                    "geometry": "routes/L11-a.geojson",
+                    "stops": []
+                },
+                {
+                    "id": "L11-b",
+                    "from": null,
+                    "to": null,
+                    "geometry": "routes/L11-b.geojson",
+                    "stops": []
+                }
+            ],
+            "fares": {
+                "currency": "MAD",
+                "standard": 5,
+                "ikhlas": null,
+                "student": { "free": true, "conditions": null },
+                "source": null,
+                "verified": null
+            },
+            "service": {
+                "first_bus": null,
+                "last_bus": null,
+                "frequency_min": { "min": null, "max": null },
+                "frequency_by_period": null,
+                "source": null,
+                "verified": null
+            },
+            "status": "unverified",
+            "notes": null
+        },
+        {
+            "id": "L16",
+            "number": "16",
+            "operator": "Alsa",
+            "name": { "en": null, "fr": null, "ar": null },
+            "directions": [
+                {
+                    "id": "L16-a",
+                    "from": null,
+                    "to": null,
+                    "geometry": "routes/L11-a.geojson",
+                    "stops": []
+                },
+                {
+                    "id": "L16-b",
+                    "from": null,
+                    "to": null,
+                    "geometry": "routes/L11-b.geojson",
+                    "stops": []
+                }
+            ],
+            "fares": {
+                "currency": "MAD",
+                "standard": 5,
+                "ikhlas": null,
+                "student": { "free": true, "conditions": null },
+                "source": null,
+                "verified": null
+            },
+            "service": {
+                "first_bus": null,
+                "last_bus": null,
+                "frequency_min": { "min": null, "max": null },
+                "frequency_by_period": null,
+                "source": null,
+                "verified": null
+            },
+            "status": "unverified",
+            "notes": null
+        }
+    ]
+}
