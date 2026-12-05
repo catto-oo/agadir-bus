@@ -14,12 +14,12 @@ function justForFrequencyLol(line) {
         const max = line.service.frequency_min.max;
 
         // if one or more aren't available, don't show either
-        if (!max || !min) { return "Not Available."; }
+        if (!max || !min) { return "Not Available"; }
 
         return `${min} - ${max} minutes`;
     }
 
-    return "Not Available.";
+    return "Not Available";
 }
 
 // above are extra functions to help
