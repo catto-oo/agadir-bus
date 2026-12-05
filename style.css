@@ -13,13 +13,42 @@ main {
     margin: 0 auto;
 }
 
-.card {
+.card, #line-details-heading, #line-details-fares, #line-details-service{
     border: 2px solid black;
     border-radius: 10px;
     padding: 10px 20px 20px;
     margin: 40px 10px 40px;
-    line-height: 0.7;
+    line-height: 0.8;
+    background-color: rgb(116, 234, 255);
 }
+
+#line-details-heading, #line-details-fares, #line-details-service{
+    background-color: rgb(25, 25, 47);
+    color: aliceblue;
+}
+#line-details-fares table,
+#line-details-fares th,
+#line-details-fares td {
+    border: 2px solid rgb(0, 0, 0);
+    background-color: rgb(186, 189, 231);
+    color: black;
+    border-collapse: collapse;
+    padding: 8px 10px;
+    text-align: left;
+}
+
+#line-details-service dl {
+    line-height: 1.5;
+}
+
+#line-details-service dt {
+    font-weight: bold;
+}
+
+#line-details-service dd {
+    color: rgb(163, 255, 255);
+}
+
 
 #line-link {
     padding: 20px;
