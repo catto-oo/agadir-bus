@@ -88,7 +88,7 @@ function linePageFillDetails(lines) {
         lineContainer.append(backButton);
     } else {
         // if we got a line
-        document.title = `Agadir - Line ${line.id}`;
+        document.title = `Agadir - Line ${line.number}`;
 
         // head details
         const head = document.createElement("div");
