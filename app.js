@@ -96,7 +96,7 @@ function linePageFillDetails(lines) {
 
         const title = document.createElement("h1");
         title.id = "line-details-title";
-        title.textContent = `Line ${line.id}`;
+        title.textContent = `Line ${line.number}`;
         
         const name = document.createElement("p");
         name.id = "line-details-name";
