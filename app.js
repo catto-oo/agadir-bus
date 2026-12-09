@@ -76,7 +76,6 @@ function linePageFillDetails(lines) {
     const parameters = new URLSearchParams(window.location.search);
     const lineId = parameters.get("line");
     const line = lines.find(currline => currline.id === lineId);
-    console.log(line);
     
     if (!line) {
         // if non-existent line
