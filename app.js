@@ -203,6 +203,18 @@ function linePageFillDetails(lines) {
     }
 }
 
+function mapFill() {
+    const mapContainer = document.getElementById("map");
+
+    if (mapContainer) {
+        const map = L.map("map").setView([30.4, -9.57], 12);
+        L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+            maxZoom: 18,
+            minZoom: 10,
+            attribution: "© OpenStreetMap contributors"
+        }).addTo(map);
+    }
+}
 
 async function start() {
     try {
@@ -212,7 +224,7 @@ async function start() {
         const homeContainer = document.getElementById("cards");
         const lineContainer = document.getElementById("line-container");
         if (homeContainer) { homePageFillCards(lines); }
-        else if (lineContainer) { linePageFillDetails(lines); }
+        else if (lineContainer) { linePageFillDetails(lines); mapFill(); }
         
     } catch (e) {
         const homeContainer = document.getElementById("cards");

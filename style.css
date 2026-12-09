@@ -64,3 +64,9 @@ footer {
     background-color: black;
 }
 
+#map {
+    border: 2px solid black;
+    border-radius: 10px;
+    height: 400px;
+    margin: 0 10px 0;
+}
