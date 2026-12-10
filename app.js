@@ -4,7 +4,7 @@ function valueOrNull(thing) {
 }
 
 function moneyWithCurrencyString(line, amount) {
-    if (amount) { return `${amount} ${line.fares.currency}`; }
+    if (typeof amount === 'number') { return `${amount} ${line.fares.currency}`; }
     else { return "Unknown"; }
 }
 
@@ -46,24 +46,24 @@ function homePageFillCards(lines) {
         card.classList.add("card");
 
         const title = document.createElement("h2");
-        title.id = "line-title";
+        title.classList.add("line-title");
         title.textContent = `Line ${line.number}`;
 
         const name = document.createElement("p");
-        name.id = "line-name";
+        name.classList.add("line-name");
         name.textContent = "Name: " + valueOrNull(line.name.en);
 
         const operator = document.createElement("p");
-        operator.id = "line-operator";
+        operator.classList.add("line-operator");
         operator.textContent = "Operator: " + line.operator;
 
         const status = document.createElement("p");
-        status.id = "line-status";
+        status.classList.add("line-status");
         status.textContent = "Status: " + line.status;
 
         const link = document.createElement("a");
-        link.id = "line-link";
-        link.href = `line.html?line=${line.id}`
+        link.classList.add("line-link");
+        link.href = `line.html?line=${line.id}`;
         link.textContent = "View line details";
 
         card.append(title, name, operator, status, link);
@@ -81,7 +81,7 @@ function linePageFillDetails(lines) {
         // if non-existent line
         lineContainer.textContent = `Line Id "${lineId}" not found! `;
         const backButton = document.createElement("a");
-        backButton.id = "back-button-if-fail";
+        backButton.classList.add("back-button-if-fail");
         backButton.href = "index.html";
         backButton.textContent = "Back to Home Page.";
         lineContainer.append(backButton);
@@ -91,22 +91,22 @@ function linePageFillDetails(lines) {
 
         // head details
         const head = document.createElement("div");
-        head.id = "line-details-heading";
+        head.classList.add("line-details-heading");
 
         const title = document.createElement("h1");
-        title.id = "line-details-title";
+        title.classList.add("line-details-title");
         title.textContent = `Line ${line.number}`;
         
         const name = document.createElement("p");
-        name.id = "line-details-name";
+        name.classList.add("line-details-name");
         name.textContent = "Name: " + valueOrNull(line.name.en);
 
         const operator = document.createElement("p");
-        operator.id = "line-details-operator";
+        operator.classList.add("line-details-operator");
         operator.textContent = "Operator: " + line.operator;
 
         const status = document.createElement("p");
-        status.id = "line-details-status";
+        status.classList.add("line-details-status");
         status.textContent = "Status: " + line.status;
 
         head.append(title, name, operator, status);
@@ -114,13 +114,13 @@ function linePageFillDetails(lines) {
 
         // fares table
         const fares = document.createElement("div");
-        fares.id = "line-details-fares";
+        fares.classList.add("line-details-fares");
 
         const faresTitle = document.createElement("h2");
-        faresTitle.id = "fares-title";
+        faresTitle.classList.add("fares-title");
         faresTitle.textContent = "Fares";
 
-        const table = document.createElement("table"); table.id = "fares-table";
+        const table = document.createElement("table"); table.classList.add("fares-table");
         const thead = document.createElement("thead");
         const tbody = document.createElement("tbody");
 
@@ -149,11 +149,11 @@ function linePageFillDetails(lines) {
 
         // fares information source
         const faresSource = document.createElement("p"); 
-        faresSource.id = "fares-source";
+        faresSource.classList.add("fares-source");
         faresSource.textContent = "Source: " + valueOrNull(line.fares.source);
 
         const faresSourceDate = document.createElement("p"); 
-        faresSourceDate.id = "fares-source-date";
+        faresSourceDate.classList.add("fares-source-date");
         faresSourceDate.textContent = "Verified: " + valueOrNull(line.fares.verified);
 
         fares.append(faresTitle, table, faresSource, faresSourceDate);
@@ -161,28 +161,28 @@ function linePageFillDetails(lines) {
 
         // service section
         const service = document.createElement("div");
-        service.id = "line-details-service";
+        service.classList.add("line-details-service");
 
         const serviceTitle = document.createElement("h2");
-        serviceTitle.id = "line-details-service-title";
+        serviceTitle.classList.add("line-details-service-title");
         serviceTitle.textContent = "Service";
 
         const dl = document.createElement("dl");
 
         const firstBus = document.createElement("dt");
-        firstBus.id = "service-first";
+        firstBus.classList.add("service-first");
         firstBus.textContent = "First Bus:";
         const firstBusTime = document.createElement("dd");
         firstBusTime.textContent = valueOrNull(line.service.first_bus);
 
         const lastBus = document.createElement("dt");
-        lastBus.id = "service-last";
+        lastBus.classList.add("service-last");
         lastBus.textContent = "Last Bus:";
         const lastBusTime = document.createElement("dd");
         lastBusTime.textContent = valueOrNull(line.service.last_bus);
 
         const freqMins = document.createElement("dt");
-        freqMins.id = "service-frequency";
+        freqMins.classList.add("service-frequency");
         freqMins.textContent = "Frequency:";
         const freqMinsVal = document.createElement("dd");
         freqMinsVal.textContent = justForFrequencyLol(line);
@@ -191,11 +191,11 @@ function linePageFillDetails(lines) {
 
         // service information source
         const serviceSource = document.createElement("p"); 
-        serviceSource.id = "service-source";
+        serviceSource.classList.add("service-source");
         serviceSource.textContent = "Source: " + valueOrNull(line.service.source);
 
         const serviceSourceDate = document.createElement("p"); 
-        serviceSourceDate.id = "service-source-date";
+        serviceSourceDate.classList.add("service-source-date");
         serviceSourceDate.textContent = "Verified: " + valueOrNull(line.service.verified);
 
         service.append(serviceTitle, dl, serviceSource,serviceSourceDate);
@@ -229,8 +229,8 @@ async function start() {
     } catch (e) {
         const homeContainer = document.getElementById("cards");
         const lineContainer = document.getElementById("line-container");
-        if (homeContainer) { container = homeContainer; }
-        else if (lineContainer) { container = lineContainer; }
+        if (homeContainer) { const container = homeContainer; }
+        else if (lineContainer) { const container = lineContainer; }
         container.textContent = e.message;
     }
 }
